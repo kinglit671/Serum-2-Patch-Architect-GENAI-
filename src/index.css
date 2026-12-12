@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050507;
+  --bg-obsidian: #0d0611;
+  --bg-panel-hi: #16091e;
+  --pink-primary: #ff2a9d;
+  --pink-electric: #ff77c8;
+  --pink-text: #ffe8f5;
+  --pink-muted: #c79bb7;
+  --pink-dim: #4b183a;
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--pink-text);
+  font-family: 'Silkscreen', monospace;
+  overflow-x: hidden;
+}
+
+.font-pixel-header {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-pixel-ui {
+  font-family: 'Silkscreen', monospace;
+}
+
+.font-pixel-readout {
+  font-family: 'VT323', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Retro Pixel Grid Canvas */
+.pixel-grid-bg {
+  background-color: #050507;
+  background-image:
+    linear-gradient(to right, rgba(255, 42, 157, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 42, 157, 0.065) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(255, 42, 157, 0.14), transparent 58%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+/* Subtle CRT Scanline Overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 42, 157, 0.03) 0px,
+    rgba(255, 42, 157, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+/* Stepped Pixel-Art Borders & Glows */
+.pixel-panel {
+  background-color: #0d0611;
+  border: 2px solid #591c45;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 119, 200, 0.08),
+    4px 4px 0 0 #020103,
+    0 0 14px rgba(255, 42, 157, 0.12);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pixel-hover-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: #ffe8f5;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 119, 200, 0.25),
+    6px 6px 0 0 #ff2a9d,
+    0 0 22px rgba(255, 42, 157, 0.45);
+}
+
+/* Marching / Shimmering Pixel Border on Selected Module */
+@keyframes pixelBorderShimmer {
+  0%, 100% {
+    border-color: #ff2a9d;
+    box-shadow:
+      inset 0 0 12px rgba(255, 42, 157, 0.18),
+      0 0 10px #ff2a9d,
+      0 0 26px rgba(255, 42, 157, 0.45);
+  }
+  50% {
+    border-color: #ffe8f5;
+    box-shadow:
+      inset 0 0 16px rgba(255, 119, 200, 0.26),
+      0 0 14px #ff77c8,
+      0 0 34px rgba(255, 42, 157, 0.65);
+  }
+}
+
+.pixel-selected-module {
+  animation: pixelBorderShimmer 2.1s steps(4, end) infinite;
+}
+
+/* Breathing Neon Title & Indicators */
+@keyframes neonBreathe {
+  0%, 100% {
+    text-shadow:
+      0 0 6px #ff2a9d,
+      0 0 18px rgba(255, 42, 157, 0.55),
+      2px 2px 0 #310922;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #ff77c8,
+      0 0 28px rgba(255, 42, 157, 0.85),
+      0 0 42px rgba(255, 42, 157, 0.45),
+      2px 2px 0 #310922;
+  }
+}
+
+.neon-title-glow {
+  animation: neonBreathe 3.2s ease-in-out infinite;
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 8px rgba(255, 42, 157, 0.7), 0 0 18px rgba(255, 42, 157, 0.35);
+}
+
+.neon-box-glow {
+  box-shadow: 0 0 8px #ff2a9d, 0 0 20px rgba(255, 42, 157, 0.45);
+}
+
+/* Pixel Buttons */
+.pixel-btn {
+  border: 2px solid #ff2a9d;
+  background-color: #16091e;
+  color: #ffe8f5;
+  box-shadow:
+    3px 3px 0 0 #000000,
+    0 0 10px rgba(255, 42, 157, 0.3);
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  border-color: #ffe8f5;
+  background-color: #270b33;
+  box-shadow:
+    5px 5px 0 0 #ff2a9d,
+    0 0 20px rgba(255, 42, 157, 0.65);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    1px 1px 0 0 #ff2a9d,
+    0 0 8px rgba(255, 42, 157, 0.5);
+}
+
+/* Primary Action Chromatic Glitch Hover */
+@keyframes chromaticShake {
+  0% { transform: translate(-2px, -2px); }
+  25% { transform: translate(-3px, -1px); }
+  50% { transform: translate(-1px, -3px); }
+  75% { transform: translate(-3px, -2px); }
+  100% { transform: translate(-2px, -2px); }
+}
+
+.pixel-btn-primary {
+  border: 2px solid #ffe8f5;
+  background-color: #ff2a9d;
+  color: #050507;
+  box-shadow:
+    4px 4px 0 0 #700a44,
+    0 0 16px rgba(255, 42, 157, 0.65);
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-btn-primary:hover:not(:disabled) {
+  background-color: #ff77c8;
+  animation: chromaticShake 220ms steps(2, end) 1;
+  transform: translate(-2px, -2px);
+  box-shadow:
+    -2px 0 0 #00f0ff,
+    2px 0 0 #ff0055,
+    6px 6px 0 0 #ffe8f5,
+    0 0 28px rgba(255, 42, 157, 0.9);
+}
+
+.pixel-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow:
+    2px 2px 0 0 #ffe8f5,
+    0 0 12px rgba(255, 42, 157, 0.7);
+}
+
+/* Tag Chip Buttons */
+.pixel-chip {
+  border: 1px solid #6b2152;
+  background-color: #0d0611;
+  color: #e6bad6;
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-chip:hover {
+  transform: translate(-2px, -2px);
+  border-color: #ffe8f5;
+  color: #ffe8f5;
+  background-color: #210a2d;
+  box-shadow:
+    3px 3px 0 0 #ff2a9d,
+    0 0 14px rgba(255, 42, 157, 0.5);
+}
+
+.pixel-chip:active {
+  transform: translate(2px, 2px);
+}
+
+.pixel-chip-active {
+  border: 1px solid #ffe8f5;
+  background-color: #ff2a9d;
+  color: #050507;
+  box-shadow:
+    2px 2px 0 0 #700a44,
+    0 0 14px rgba(255, 42, 157, 0.8);
+}
+
+.pixel-chip-active:hover {
+  transform: translate(-2px, -2px);
+  background-color: #ff77c8;
+  color: #050507;
+  box-shadow:
+    3px 3px 0 0 #ffe8f5,
+    0 0 18px rgba(255, 119, 200, 0.85);
+}
+
+/* Knob & Matrix Row & FX Hover Effects */
+.pixel-knob-wrap {
+  border: 1px solid #401332;
+  background-color: #09040c;
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.pixel-knob-wrap:hover {
+  transform: translate(-2px, -2px);
+  border-color: #ffe8f5;
+  box-shadow:
+    3px 3px 0 0 #ff2a9d,
+    0 0 14px rgba(255, 42, 157, 0.55);
+}
+
+.pixel-row-hover {
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pixel-row-hover:hover {
+  background-color: rgba(255, 42, 157, 0.14);
+  box-shadow: inset 0 0 12px rgba(255, 42, 157, 0.28);
+}
+
+.pixel-fx-card {
+  border: 2px solid #591c45;
+  background-color: #0b0510;
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.pixel-fx-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: #ffe8f5;
+  box-shadow:
+    4px 4px 0 0 #ff2a9d,
+    0 0 18px rgba(255, 42, 157, 0.5);
+}
+
+/* Piano Keyboard Keys */
+.pixel-key-white {
+  background: linear-gradient(180deg, #1b0c24 0%, #0d0611 100%);
+  border: 2px solid #702156;
+  box-shadow: 0 4px 0 0 #26091e;
+  transition:
+    transform 90ms ease,
+    border-color 90ms ease,
+    box-shadow 90ms ease,
+    background 90ms ease;
+}
+
+.pixel-key-white:hover {
+  transform: translate(-1px, -2px);
+  border-color: #ffe8f5;
+  box-shadow:
+    0 6px 0 0 #ff2a9d,
+    0 0 16px rgba(255, 42, 157, 0.6);
+}
+
+.pixel-key-white.is-active,
+.pixel-key-white:active {
+  transform: translate(2px, 2px);
+  background: #ff2a9d;
+  color: #050507;
+  border-color: #ffe8f5;
+  box-shadow:
+    0 1px 0 0 #700a44,
+    0 0 24px #ff2a9d;
+}
+
+.pixel-key-black {
+  background: linear-gradient(180deg, #070309 0%, #14071c 100%);
+  border: 2px solid #ff2a9d;
+  box-shadow:
+    0 4px 0 0 #000000,
+    0 0 10px rgba(255, 42, 157, 0.35);
+  transition:
+    transform 90ms ease,
+    border-color 90ms ease,
+    box-shadow 90ms ease,
+    background 90ms ease;
+}
+
+.pixel-key-black:hover {
+  transform: translate(-1px, -2px);
+  border-color: #ffe8f5;
+  box-shadow:
+    0 5px 0 0 #ff77c8,
+    0 0 18px rgba(255, 42, 157, 0.75);
+}
+
+.pixel-key-black.is-active,
+.pixel-key-black:active {
+  transform: translate(2px, 2px);
+  background: #ff77c8;
+  color: #050507;
+  border-color: #ffe8f5;
+  box-shadow:
+    0 1px 0 0 #700a44,
+    0 0 24px #ff77c8;
+}
+
+/* Glitch-Reveal Stagger Animation when new patch generates */
+@keyframes glitchReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    filter: hue-rotate(40deg) contrast(1.4);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translate(-2px, 0) scale(1.005);
+    filter: drop-shadow(2px 0 0 #ff2a9d);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: none;
+  }
+}
+
+.glitch-reveal {
+  animation: glitchReveal 320ms steps(5, end) both;
+}
+
+/* SVG Pixelated Crispness */
+.svg-pixelated {
+  shape-rendering: crispEdges;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+  border-left: 1px solid #351029;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #591c45;
+  border: 1px solid #ff2a9d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2a9d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-selected-module,
+  .neon-title-glow,
+  .glitch-reveal,
+  .pixel-btn-primary:hover {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

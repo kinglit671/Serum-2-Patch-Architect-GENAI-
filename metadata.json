@@ -1,0 +1,6 @@
+{
+  "name": "Serum 2 Patch Architect",
+  "description": "Generate detailed, dial-in-ready Xfer Serum 2 synthesizer patches from natural language descriptions with interactive SVG envelopes, modulation matrix, FX rack, and live Web Audio auditioning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
